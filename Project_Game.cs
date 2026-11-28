@@ -14,7 +14,7 @@ Console.WriteLine();
 Minecraft.AddQuantity(35);
 GTAVI.AddQuantity(10);
 HalfLife2.AddQuantity(26);
-Minecraft.NewRating(5.5); // Исправлено: добавлена точка с запятой
+Minecraft.NewRating(5.5);
 Minecraft.NewRating(2.0);
 
 Minecraft.NewRating(-1.0);
