@@ -4,43 +4,35 @@ Game halflife2 = new Game("Халф-Лайф 2", "Шутер от первого
 
 Catalog myCatalog = new Catalog("Мой каталог игр");
 
-myCatalog.Games.Add(minecraft);
-myCatalog.Games.Add(gtavi);
-myCatalog.Games.Add(halflife2);
+Console.WriteLine($"Добавление Minecraft: {myCatalog.AddGame(minecraft)}");
+Console.WriteLine($"Добавление GTA VI: {myCatalog.AddGame(gtavi)}");
+Console.WriteLine($"Добавление Half-Life 2: {myCatalog.AddGame(halflife2)}");
 
-Console.WriteLine($">>> {myCatalog.Name} <<<");
-Console.WriteLine($"Игр в каталоге: {myCatalog.Games.Count}");
-
-if (myCatalog.Games.Count > 0) {
-    Console.WriteLine($"Первая игра: {myCatalog.Games[0].Name}");
-    Console.WriteLine($"Последняя игра: {myCatalog.Games[myCatalog.Games.Count - 1].Name}");
-}
+Console.WriteLine($"Повторное добавление Minecraft: {myCatalog.AddGame(minecraft)}");
 
 Console.WriteLine();
-foreach (Game game in myCatalog.Games) {
-    Console.WriteLine(game.GetInfo());
-    Console.WriteLine();
+Console.WriteLine($">>> {myCatalog.Name} <<<");
+Console.WriteLine($"Игр в каталоге: {myCatalog.GameCount}");
+
+Game? found = myCatalog.FindGameByName("   майнкрафт ");
+if (found != null) {
+    Console.WriteLine($"Найден по запросу: {found.Name}");
+} else {
+    Console.WriteLine("Игра не найдена.");
 }
 
-Game witcher3 = new Game("Ведьмак 3", "RPG", 2015);
-myCatalog.Games.Add(witcher3);
+Game? notFound = myCatalog.FindGameByName("Ведьмак 3");
+if (notFound == null) {
+    Console.WriteLine("Ведьмак 3 не найден в каталоге.");
+}
+
+Console.WriteLine($"Попытка удалить Ведьмака 3: {myCatalog.RemoveGame("Ведьмак 3")}");
 
 minecraft.AddQuantity(35);
 gtavi.AddQuantity(10);
-halflife2.AddQuantity(26);
+Console.WriteLine($"Игр в наличии на складе: {myCatalog.CountAvailable()}");
 
-int availableCount = 0;
-foreach (Game game in myCatalog.Games) {
-    if (game.IsAvailaible()) {
-        availableCount++;
-    }
-}
-Console.WriteLine($"Игр в наличии на складе: {availableCount}");
-
-gtavi.AddQuantity(5); 
-Console.WriteLine("\nПосле добавления 5 копий ГТА 6:");
-foreach (Game game in myCatalog.Games) {
-    if (game.Name == "ГТА 6") {
-        Console.WriteLine($"{game.Name}: копий - {game.Quantity}");
-    }
-}
+List<Game> gamesCopy = myCatalog.GetGames();
+gamesCopy.Clear();
+Console.WriteLine($"В копии после Clear: {gamesCopy.Count}");
+Console.WriteLine($"В каталоге после Clear копии: {myCatalog.GameCount}");
