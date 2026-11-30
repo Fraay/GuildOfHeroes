@@ -48,9 +48,17 @@
 //         Health += amount;
 //     }
 
+//     public bool CanGainExperience(int amount) {
+//         if (amount <= 0) {
+//             return false;
+//         }
+//         return amount <= int.MaxValue - Experience;
+//     }
+
 //     public void GainExperience(int amount) {
-//         if (amount <= 0) return;
-//         if (amount > 2147483647 - Experience) return;
+//         if (!CanGainExperience(amount)) {
+//             return;
+//         }
 //         Experience += amount;
 //     }
 

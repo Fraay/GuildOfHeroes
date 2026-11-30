@@ -7,7 +7,6 @@ Catalog myCatalog = new Catalog("Мой каталог игр");
 Console.WriteLine($"Добавление Minecraft: {myCatalog.AddGame(minecraft)}");
 Console.WriteLine($"Добавление GTA VI: {myCatalog.AddGame(gtavi)}");
 Console.WriteLine($"Добавление Half-Life 2: {myCatalog.AddGame(halflife2)}");
-
 Console.WriteLine($"Повторное добавление Minecraft: {myCatalog.AddGame(minecraft)}");
 
 Console.WriteLine();
@@ -36,3 +35,16 @@ List<Game> gamesCopy = myCatalog.GetGames();
 gamesCopy.Clear();
 Console.WriteLine($"В копии после Clear: {gamesCopy.Count}");
 Console.WriteLine($"В каталоге после Clear копии: {myCatalog.GameCount}");
+
+Console.WriteLine("Операция продажи:");
+GameSale sale = new GameSale(1);
+
+Console.WriteLine($"Начало продажи Майнкрафта: {sale.TryStart(minecraft)}");
+Console.WriteLine($"Завершение продажи: {sale.TryFinish()}");
+Console.WriteLine($"Копий Майнкрафта после продажи: {minecraft.Quantity}");
+
+Console.WriteLine($"Повторное завершение: {sale.TryFinish()}");
+Console.WriteLine($"Копий Майнкрафта после повтора: {minecraft.Quantity}");
+
+GameSale failSale = new GameSale(2);
+Console.WriteLine($"Продажа отсутствующей GTA VI: {failSale.TryStart(gtavi)}");

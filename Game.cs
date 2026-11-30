@@ -32,33 +32,29 @@ public class Game
 
     public void NewRating(double amount)
     {
-        if (amount <= 0)
-        {
-            return;
-        }
-
+        if (amount <= 0) return;
         if (Rating + amount > 5.0)
         {
             Rating = 5.0;
             return;
         }
-
         Rating += amount;
     }
 
     public void AddQuantity(int amount)
     {
-        if (amount <= 0)
-        {
-            return;
-        }
-
-        if (amount > int.MaxValue - Quantity)
-        {
-            return;
-        }
-
+        if (amount <= 0) return;
+        if (amount > int.MaxValue - Quantity) return;
         Quantity += amount;
+    }
+
+    public bool RemoveQuantity(int amount)
+    {
+        if (amount <= 0) return false;
+        if (Quantity < amount) return false;
+        
+        Quantity -= amount;
+        return true;
     }
 
     public bool IsAvailaible()
